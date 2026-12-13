@@ -81,20 +81,18 @@ pip install streamlit pandas "qrcode[pil]" google-genai
 streamlit run app.py
 ```
 
-Open **http://localhost:8501**.
+Open **kiranaworkspace.streamlit.app**
 
 ### Optional configuration
 
 | Variable | Purpose |
 |---|---|
 | `GEMINI_API_KEY` | Enables AI scan, voice, studio and AI answers (or paste it in **Ask your shop → AI settings**) |
-| `GEMINI_MODEL` | Override the model (default `gemini-flash-lite-latest`) |
+| `GEMINI_MODEL` | Override the model (default `gemini-3.1-flash-lite`) |
 | `SHOP_NAME` `SHOP_AREA` `SHOP_ADDRESS` `SHOP_PHONE` `SHOP_UPI` | Shop details (also editable in **Settings**) |
 
 ---
-
-## 🎬 3-minute demo
-
+## Guide to use app
 1. Open **Command center → Demo mode → Load sample data** (60 days of realistic bills, orders and customers; one click removes them).
 2. **Command center:** show the health score and the "Do these next" queue.
 3. **Daily briefing:** generate the Gemini brief.
