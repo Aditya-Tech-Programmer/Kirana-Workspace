@@ -1,5 +1,7 @@
 
 
+
+
 """Kirana Workspace (Streamlit): a complete back office for the shop owner.
 Orders, counter billing, inventory with expiry, khata, suppliers, risk monitoring, audit trail, reports, settings,
 plus insights, customers, day close, bill history, credit control, wastage and finance, AI tools and a Growth engine.
@@ -1144,7 +1146,7 @@ def _rules(q):
     if "health" in t or "score" in t: s, comp, _ = health(); return f"Shop health is {s:.0f}/100. Weakest area: {min(comp, key=comp.get)}."
     return "I can answer: sales today, profit this month, who owes money, best sellers, low stock, expiring items, supplier dues, shop health. Add a Gemini API key in AI settings to ask anything."
 
-GEMINI_MODEL = os.getenv("GEMINI_MODEL", "gemini-3.5-flash-lite")
+GEMINI_MODEL = os.getenv("GEMINI_MODEL", "gemini-flash-lite-latest")
 
 def gemini_key(): return st.session_state.get("gemini_key") or os.getenv("GEMINI_API_KEY") or os.getenv("GOOGLE_API_KEY") or SHOP.get("gemini_key", "")
 
@@ -1156,10 +1158,17 @@ def snapshot():
     return (f"Shop: {SHOP['name']}, {SHOP['area']}. Health {s:.0f}/100 {({k: round(v) for k, v in comp.items()})}. Revenue 30d {inr(df.rev.sum())}, profit 30d {inr(df.profit.sum())}. "
             f"Udhaar total {inr(sum(b.values()))}, top debtors: {debtors}. Low stock: {', '.join(low) or 'none'}. Best sellers 30d: {top}. Supplier dues {inr(scalar('SELECT SUM(total-paid) FROM purchases'))}.")
 
+@st.cache_resource
+def _gclient(key):
+    from google import genai
+    return genai.Client(api_key=key)      # kept alive; a throw-away client gets closed before the request is sent
+
+def _err(e): return f"{e.__class__.__name__}: {str(e)[:180]}"
+
 def ask_gemini(q, key):
     from google import genai
     from google.genai import types
-    resp = genai.Client(api_key=key).models.generate_content(
+    resp = _gclient(key).models.generate_content(
         model=GEMINI_MODEL, contents=snapshot() + "\nQuestion: " + q,
         config=types.GenerateContentConfig(system_instruction="You advise an Indian kirana store owner. Use only the shop data provided. Be brief and practical. Use rupees.",
                                            max_output_tokens=500, temperature=0.4))
@@ -1169,7 +1178,7 @@ def answer(q):
     key, note = gemini_key(), ""
     if key and st.session_state.get("ai_mode", True):
         try: return ask_gemini(q, key)
-        except Exception as e: note = f"\n(Gemini unavailable: {type(e).__name__}. Showing built-in answer.)"
+        except Exception as e: note = f"\n(Gemini unavailable: {_err(e)}. Showing built-in answer.)"
     return _rules(q) + note
 
 def ask_page():
@@ -1195,7 +1204,7 @@ def ask_page():
                 from google.genai import types
                 txt = gen([types.Part.from_bytes(data=v.getvalue(), mime_type="audio/wav"), snapshot() + "\nThe shop owner asked the question above by voice. Answer it briefly in the same language they spoke."], "You advise an Indian kirana store owner. Use only the shop data provided.")
                 hist += [("u", "🎙 (voice question)"), ("a", txt)]; st.rerun()
-            except Exception as e: st.error(f"Could not process the audio ({type(e).__name__}).")
+            except Exception as e: st.error(f"Could not process the audio ({_err(e)}).")
 
 # ---------- loyalty ----------
 def loyalty_page():
@@ -1279,7 +1288,7 @@ def gen(contents, system="", json_mode=False):
     cfg = dict(temperature=0.2, max_output_tokens=2500)
     if system: cfg["system_instruction"] = system
     if json_mode: cfg["response_mime_type"] = "application/json"
-    r = genai.Client(api_key=gemini_key()).models.generate_content(model=GEMINI_MODEL, contents=contents, config=types.GenerateContentConfig(**cfg))
+    r = _gclient(gemini_key()).models.generate_content(model=GEMINI_MODEL, contents=contents, config=types.GenerateContentConfig(**cfg))
     return r.text or ""
 
 def gen_json(contents, system=""):
@@ -1305,7 +1314,7 @@ def scan_page():
             try:
                 rows = gen_json([img_part(up), "Read this supplier invoice. Return a JSON list of objects with keys item (string), qty (number), unit_cost (number, rupees per unit). Include only product lines."], "You extract data from Indian shop bills accurately.")
                 st.session_state.scan_bill = [{"item": str(r.get("item", "")), "qty": int(round(_num(r.get("qty"), 1))) or 1, "unit_cost": _num(r.get("unit_cost"))} for r in rows]
-            except Exception as e: st.error(f"Could not read the bill ({type(e).__name__}). Try a clearer photo.")
+            except Exception as e: st.error(f"Could not read the bill ({_err(e)}). Try a clearer photo.")
         rows = st.session_state.get("scan_bill")
         if rows:
             prods = {p["name"]: p["id"] for p in run("SELECT id,name FROM products")}; opts = list(prods) + ["(new product)"]
@@ -1331,7 +1340,7 @@ def scan_page():
             try:
                 rows = gen_json([img_part(up2), "Read this handwritten udhaar notebook page. Return a JSON list of objects with keys name (customer), amount (number, rupees), type ('credit' if goods were given on credit, 'payment' if money was received), note (short text)."], "You read handwritten Indian shop ledgers. Names may be in Hindi, Marathi or English.")
                 st.session_state.scan_khata = [{"name": str(r.get("name", "")), "amount": _num(r.get("amount")), "type": "payment" if str(r.get("type", "")).lower().startswith("pay") else "credit", "note": str(r.get("note", ""))} for r in rows]
-            except Exception as e: st.error(f"Could not read the page ({type(e).__name__}). Try a clearer photo.")
+            except Exception as e: st.error(f"Could not read the page ({_err(e)}). Try a clearer photo.")
         rows = st.session_state.get("scan_khata")
         if rows:
             custs = {c["name"]: c["id"] for c in run("SELECT id,name FROM customers")}
@@ -1359,7 +1368,7 @@ def studio_page():
     st.caption("Items featured: " + ", ".join(feature))
     if st.button("Write message", type="primary"):
         try: st.session_state.studio = gen(f"Write a short, warm WhatsApp message (max 60 words) for {SHOP['name']} in {SHOP['area']}. Goal: {goal}. Language: {lang}. Offer: {offer}. Feature these items: {', '.join(feature)}. Mention hours {SHOP['hours']}. No hashtags.", "You write marketing messages for neighbourhood kirana stores in India.")
-        except Exception as e: st.error(f"Gemini unavailable ({type(e).__name__}).")
+        except Exception as e: st.error(f"Gemini unavailable ({_err(e)}).")
     msg = st.text_area("Message (edit before sending)", st.session_state.get("studio", ""), height=140)
     if msg.strip():
         st.subheader("Send to customers")
@@ -1619,7 +1628,7 @@ def briefing_page():
         try:
             text = gen(snapshot() + "\nFacts: " + " ".join(facts) + "\nWrite a 5-line morning brief for the owner: what happened, what is risky, top 3 actions today. Plain text, rupees.",
                        "You are a sharp business advisor for an Indian kirana owner."); st.session_state.brief_txt = text
-        except Exception as e: st.error(f"Gemini unavailable ({type(e).__name__}).")
+        except Exception as e: st.error(f"Gemini unavailable ({_err(e)}).")
     st.markdown(f"<div class='brief'>{text.replace(chr(10), '<br>')}</div>", unsafe_allow_html=True)
     st.link_button("Send brief to my WhatsApp", wa(SHOP["phone"], f"{SHOP['name']} brief\n{text}"))
     st.markdown("**Do these first**"); risk_rows(rk[:4], "br")
