@@ -1,12 +1,5 @@
 
 
-
-
-"""Kirana Workspace (Streamlit): a complete back office for the shop owner.
-Orders, counter billing, inventory with expiry, khata, suppliers, risk monitoring, audit trail, reports, settings,
-plus insights, customers, day close, bill history, credit control, wastage and finance, AI tools and a Growth engine.
-Run:  pip install streamlit pandas  &&  streamlit run app.py
-"""
 import html, json, math, os, sqlite3, urllib.parse
 from datetime import date, timedelta
 import pandas as pd
