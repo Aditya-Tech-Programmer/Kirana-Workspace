@@ -1144,7 +1144,7 @@ def _rules(q):
     if "health" in t or "score" in t: s, comp, _ = health(); return f"Shop health is {s:.0f}/100. Weakest area: {min(comp, key=comp.get)}."
     return "I can answer: sales today, profit this month, who owes money, best sellers, low stock, expiring items, supplier dues, shop health. Add a Gemini API key in AI settings to ask anything."
 
-GEMINI_MODEL = os.getenv("GEMINI_MODEL", "gemini-flash-lite-latest")
+GEMINI_MODEL = os.getenv("GEMINI_MODEL", "gemini-3.5-flash-lite")
 
 def gemini_key(): return st.session_state.get("gemini_key") or os.getenv("GEMINI_API_KEY") or os.getenv("GOOGLE_API_KEY") or SHOP.get("gemini_key", "")
 
