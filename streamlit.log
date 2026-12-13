@@ -1,0 +1,52 @@
+
+Collecting usage statistics. To deactivate, set browser.gatherUsageStats to false.
+
+2026-12-13 10:05:36.260 Uvicorn server started on :::8501
+
+  You can now view your Streamlit app in your browser.
+
+  Local URL: http://localhost:8501
+  Network URL: http://172.28.0.12:8501
+  External URL: http://104.155.235.192:8501
+
+2026-12-13 10:06:14.391 2401:4900:52fd:4e45:88b0:2a3e:476:9061:0 - "GET /static/js/web-namespaces.BxZ_GhEx.js HTTP/1.1" 200
+2026-12-13 10:06:14.393 2401:4900:52fd:4e45:88b0:2a3e:476:9061:0 - "GET /static/js/Button.DRdifTTg.js HTTP/1.1" 200
+2026-12-13 10:06:14.394 2401:4900:52fd:4e45:88b0:2a3e:476:9061:0 - "GET /static/js/Cancel.esm.CtYjHB9o.js HTTP/1.1" 200
+2026-12-13 10:06:14.396 2401:4900:52fd:4e45:88b0:2a3e:476:9061:0 - "GET /static/js/_baseMap.CtM7WTmw.js HTTP/1.1" 200
+2026-12-13 10:06:14.398 2401:4900:52fd:4e45:88b0:2a3e:476:9061:0 - "GET /static/js/Selectbox.CqAp8q_o.js HTTP/1.1" 200
+2026-12-13 10:06:14.401 2401:4900:52fd:4e45:88b0:2a3e:476:9061:0 - "GET /static/js/ErrorOutline.esm.ZmUXaAWX.js HTTP/1.1" 200
+2026-12-13 10:06:14.403 2401:4900:52fd:4e45:88b0:2a3e:476:9061:0 - "GET /static/js/useSyncComboBoxEnterTargetFocus.Cq_kLX7V.js HTTP/1.1" 200
+2026-12-13 10:06:14.403 2401:4900:52fd:4e45:88b0:2a3e:476:9061:0 - "GET /static/js/Autocomplete.egUn8L68.js HTTP/1.1" 200
+2026-12-13 10:06:14.406 2401:4900:52fd:4e45:88b0:2a3e:476:9061:0 - "GET /static/js/sortBy.C7aKV7br.js HTTP/1.1" 200
+2026-12-13 10:06:14.411 2401:4900:52fd:4e45:88b0:2a3e:476:9061:0 - "GET /static/js/useMenuTrigger.CI7TsnSx.js HTTP/1.1" 200
+2026-12-13 10:06:14.414 2401:4900:52fd:4e45:88b0:2a3e:476:9061:0 - "GET /static/js/useCollator.D1M80SF3.js HTTP/1.1" 200
+2026-12-13 10:06:14.417 2401:4900:52fd:4e45:88b0:2a3e:476:9061:0 - "GET /static/js/Input.B_hHba2w.js HTTP/1.1" 200
+2026-12-13 10:06:14.420 2401:4900:52fd:4e45:88b0:2a3e:476:9061:0 - "GET /static/js/useLoadMoreSentinel.Bi_Dl-lj.js HTTP/1.1" 200
+2026-12-13 10:06:14.423 2401:4900:52fd:4e45:88b0:2a3e:476:9061:0 - "GET /static/js/useField.CyYsC4lP.js HTTP/1.1" 200
+2026-12-13 10:06:14.426 2401:4900:52fd:4e45:88b0:2a3e:476:9061:0 - "GET /static/js/useFormValidation.CK93w4lT.js HTTP/1.1" 200
+2026-12-13 10:06:14.429 2401:4900:52fd:4e45:88b0:2a3e:476:9061:0 - "GET /static/js/requiredField.CNcKXcSP.js HTTP/1.1" 200
+2026-12-13 10:06:14.430 2401:4900:52fd:4e45:88b0:2a3e:476:9061:0 - "GET /static/js/styled-components.CJOjTiCa.js HTTP/1.1" 200
+2026-12-13 10:06:14.432 2401:4900:52fd:4e45:88b0:2a3e:476:9061:0 - "GET /static/js/useBasicWidgetState.zbbQz5Zz.js HTTP/1.1" 200
+2026-12-13 10:06:14.432 2401:4900:52fd:4e45:88b0:2a3e:476:9061:0 - "GET /static/js/WidgetLabel.ClR4u5wX.js HTTP/1.1" 200
+2026-12-13 10:06:14.438 2401:4900:52fd:4e45:88b0:2a3e:476:9061:0 - "GET /static/js/useFormReset.BHW0O3Me.js HTTP/1.1" 200
+2026-12-13 10:06:14.439 2401:4900:52fd:4e45:88b0:2a3e:476:9061:0 - "GET /static/js/ProgressBar.gT37wTVX.js HTTP/1.1" 200
+2026-12-13 10:06:14.444 2401:4900:52fd:4e45:88b0:2a3e:476:9061:0 - "GET /static/js/useTextField.3SWSNKHx.js HTTP/1.1" 200
+2026-12-13 10:06:14.445 2401:4900:52fd:4e45:88b0:2a3e:476:9061:0 - "GET /static/js/useFilter.BymgSkkS.js HTTP/1.1" 200
+2026-12-13 10:06:14.448 2401:4900:52fd:4e45:88b0:2a3e:476:9061:0 - "GET /static/js/Progress.D7IC3aG2.js HTTP/1.1" 200
+2026-12-13 10:06:14.474 2401:4900:52fd:4e45:88b0:2a3e:476:9061:0 - "GET /static/js/Metric.Bp3CMBUe.js HTTP/1.1" 200
+2026-12-13 10:06:14.481 2401:4900:52fd:4e45:88b0:2a3e:476:9061:0 - "GET /static/js/numbro.CiThA7ii.js HTTP/1.1" 200
+2026-12-13 10:06:14.488 2401:4900:52fd:4e45:88b0:2a3e:476:9061:0 - "GET /static/js/CustomTheme.C0FuusPC.js HTTP/1.1" 200
+2026-12-13 10:06:14.489 2401:4900:52fd:4e45:88b0:2a3e:476:9061:0 - "GET /static/js/loadVegaEmbed.BJg2MpwX.js HTTP/1.1" 200
+2026-12-13 10:06:14.492 2401:4900:52fd:4e45:88b0:2a3e:476:9061:0 - "GET /static/js/formatNumber.dYv3jx4e.js HTTP/1.1" 200
+2026-12-13 10:06:14.492 2401:4900:52fd:4e45:88b0:2a3e:476:9061:0 - "GET /static/js/sprintfjs.Bn3mg5kT.js HTTP/1.1" 200
+2026-12-13 10:06:14.495 2401:4900:52fd:4e45:88b0:2a3e:476:9061:0 - "GET /static/js/WidgetLabelHelpIconInline.1KdSDP46.js HTTP/1.1" 200
+2026-12-13 10:06:53.028 2401:4900:52fd:4e45:88b0:2a3e:476:9061:0 - "GET /static/js/InputInstructions.CZZBABGU.js HTTP/1.1" 200
+2026-12-13 10:06:53.031 2401:4900:52fd:4e45:88b0:2a3e:476:9061:0 - "GET /static/js/TextField.udgZ8u2X.js HTTP/1.1" 200
+2026-12-13 10:06:53.031 2401:4900:52fd:4e45:88b0:2a3e:476:9061:0 - "GET /static/js/TextInput.D7-k5EFQ.js HTTP/1.1" 200
+2026-12-13 10:06:53.033 2401:4900:52fd:4e45:88b0:2a3e:476:9061:0 - "GET /static/js/useDebouncedCallback.By9MfI_m.js HTTP/1.1" 200
+2026-12-13 10:06:53.034 2401:4900:52fd:4e45:88b0:2a3e:476:9061:0 - "GET /static/js/useUpdateUiValue.xw06fDff.js HTTP/1.1" 200
+2026-12-13 10:06:53.035 2401:4900:52fd:4e45:88b0:2a3e:476:9061:0 - "GET /static/js/inputUtils.CnlRnOxS.js HTTP/1.1" 200
+  Stopping...
+2026-12-13 10:07:07.218 Shutting down
+2026-12-13 10:07:07.319 Waiting for application shutdown.
+2026-12-13 10:07:07.320 Application shutdown complete.
